@@ -24,6 +24,30 @@
           "value": "这 47 个极小签名给出适用于任意坐标大小的逐项判据，精确刻画三层阈值图何时有第二个正距离特征值。"
         }
       },
+      "review": {
+        "boundary_cases": "Unit run lengths and equality with a listed minimum are included. Zero run lengths are excluded. Strict positivity excludes zero eigenvalues. The universal quantifier allows unbounded run lengths.",
+        "correspondence": {
+          "conclusion": "The two biconditionals state exact coordinatewise minimality and characterize the full qualifying locus. The row list has 47 distinct entries.",
+          "correspondence": "The explicit list answers the request to determine the minima. The added upward-closure formulation reproduces the characterization in the paragraph immediately preceding Problem 8.2, using graph-induced inclusion, interlacing and Dickson's lemma.",
+          "definitions": "Equation (1.1) gives six positive run lengths in creation order. Lean implements the creation graph by parity of the later block, uses shortest-path distance over ℝ and counts the positive eigenvalue indices of its Hermitian matrix.",
+          "hypotheses": "Every one of the six coordinates is positive, hence the final dominating block is nonempty and the graph connected. The tuple order is pointwise.",
+          "reviewer": "site-review-9eB2LxR83KzN8JS1uTIdAWeOEugxRW1ua711w9-NiFM",
+          "scope": "Three levels only. Conjecture 8.3 supplies the related two-level list, the four-level subquestion has eight coordinates, and Problem 8.4 asks for a bound in terms of graph order.",
+          "source_statement": "Problem 8.2, section 8, printed and PDF page 19 of arXiv:2612.02794v1, asks to determine the minimal signatures with i₊(D) ≥ 2 at h = 2, 3 and 4. This proposition records h = 3."
+        },
+        "dependencies": "The frozen target imports Mathlib. The solution cites ThresholdDistance.SignatureCertificate.problem82_three_levels at TrureTuring commit 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+        "domains": "Positive six-tuples of natural run lengths, finite simple connected graphs, and real symmetric distance matrices.",
+        "evidence": {
+          "audit_sha256": "6e11635b39442d26d540e44b9d75afa81e72d47bf0eb1e73870424518e802f66",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ca665a2e4c65ba5c36baf680cb2a224e8a3c213f8e8db523fe9166e7eb8336c3"
+        },
+        "nonvacuity": "The all-ones signature has one positive distance eigenvalue and (1,1,1,1,1,4) has two, as verified by exact rational congruence.",
+        "preparer": "site-publication-a755ca74e1ce4048306f535a5400a8499d587f48",
+        "reviewer": "site-review-9eB2LxR83KzN8JS1uTIdAWeOEugxRW1ua711w9-NiFM",
+        "source_sha256": "ddc2f4ec51d2416f3537f469b1d20a39f31b58ec8d2c96cc98bde8c8fc793085",
+        "target_digest": "cdbd5621df771f3352feae68a47a6fd877c19140a6888bd28eac8ffc796bd2ea"
+      },
       "source": {
         "authors": [
           "Dionatan R. Schmidt",
@@ -35,7 +59,7 @@
         "revision": "a755ca74e1ce4048306f535a5400a8499d587f48",
         "sha256": "ddc2f4ec51d2416f3537f469b1d20a39f31b58ec8d2c96cc98bde8c8fc793085"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cdbd5621df771f3352feae68a47a6fd877c19140a6888bd28eac8ffc796bd2ea"
     }
   }

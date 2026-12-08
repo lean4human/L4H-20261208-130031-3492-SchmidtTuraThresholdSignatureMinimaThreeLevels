@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coordinate value 1 is allowed and every vector with a zero coordinate is outside qualification.",
+      "clause": "six-positive-run-lengths",
+      "conclusion": "Exactly three isolated and three dominating runs are present in every signature under consideration.",
+      "definitions": "The indices in order represent t₁, s₁, t₂, s₂, t₃, s₃ from equation (1.1).",
+      "dependencies": "The usual order on the natural numbers and finite indexing suffice.",
+      "hypotheses": "Every run is nonempty, so each isolated or dominating block occurs in the creation word.",
+      "nonvacuity": "The all-ones tuple lies in the signature domain.",
+      "quantifiers": "Fin 6 → ℕ ranges over all six-tuples, with an explicit positivity predicate on every index.",
+      "scope_and_credit": "Equation (1.1) and Problem 8.2 in Schmidt and Tura, arXiv:2612.02794v1, specialized to h = 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no loops. Distinct vertices in an even block form an independent set and those in an odd block form a clique.",
+      "clause": "creation-graph",
+      "conclusion": "The rule implements isolated and dominating addition, giving the graph of equation (1.1).",
+      "definitions": "Block i contains x i vertices. Distinct vertices are adjacent when the later block is odd in zero-based indexing.",
+      "dependencies": "Mathlib SimpleGraph and the maximum of the two block indices.",
+      "hypotheses": "The last block is odd and nonempty on the positive signature domain.",
+      "nonvacuity": "A vertex of the final block is universal. Thus the graph is connected and distances are finite.",
+      "quantifiers": "The rule applies to each pair of vertices in the six-block dependent sum.",
+      "scope_and_credit": "Schmidt and Tura's creation sequence in section 1 and equation (1.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Eigenvalues equal to zero are excluded. Edges have distance one and distinct nonadjacent vertices have distance two.",
+      "clause": "strict-positive-distance-inertia",
+      "conclusion": "Qualification requires at least two strictly positive distance eigenvalues counted with multiplicity.",
+      "definitions": "Graph distance is cast to ℝ. Symmetry provides the Hermitian witness. Cardinality counts the index family with repetition of eigenvalues.",
+      "dependencies": "Mathlib SimpleGraph.dist and Matrix.IsHermitian.eigenvalues.",
+      "hypotheses": "Every positive signature gives a connected graph, so Mathlib's natural-valued graph distance agrees with shortest-path length.",
+      "nonvacuity": "Exact rational inertia gives one positive distance eigenvalue for the all-ones signature and two for (1,1,1,1,1,4).",
+      "quantifiers": "The matrix is indexed by all vertices, and the filter ranges over the full Hermitian eigenvalue index type.",
+      "scope_and_credit": "The distance-matrix and inertia conventions are stated on page 1 of Schmidt and Tura's v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rows are positive and pairwise incomparable. The largest coordinate is 13.",
+      "clause": "exact-coordinatewise-minima",
+      "conclusion": "The 47 listed rows exhaust the coordinatewise minima. The frozen table agrees row for row with the English and Chinese publication.",
+      "definitions": "Minimal uses the pointwise order and the predicate combining positivity and the spectral threshold.",
+      "dependencies": "The target uses Mathlib Minimal, pointwise order and the explicit row list. The proof uses TrureTuring's pinned theorem problem82_three_levels.",
+      "hypotheses": "Only a qualifying smaller tuple can challenge minimality. Thus a zero coordinate creates no spurious predecessor.",
+      "nonvacuity": "The list contains 47 distinct signatures. All rows qualify by an independent rational inertia check.",
+      "quantifiers": "The minimality biconditional is universal over all six-tuples of naturals.",
+      "scope_and_credit": "Schmidt and Tura pose the classification on page 19. The list and its complete proof are credited to TrureTuring, introduced by ElonSG.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The result covers equality with a row and arbitrarily large run lengths. The proof treats eigenvalues equal to zero through strict inertia bounds.",
+      "clause": "all-positive-signatures",
+      "conclusion": "At least two strictly positive distance eigenvalues occur exactly in the upward closure of the 47 rows.",
+      "definitions": "The pointwise order of Fin 6 → ℕ expresses coordinatewise dominance.",
+      "dependencies": "The paper's Lemmas 2.2 and 7.1 imply upward closure. The fixed Lean proof certifies all generators and the full complement.",
+      "hypotheses": "The only size restriction is positivity of each coordinate.",
+      "nonvacuity": "Each qualifying row dominates itself. The all-ones tuple lies outside the upward closure and has only one positive eigenvalue.",
+      "quantifiers": "For every positive six-tuple, existence is over the explicit finite list. All six coordinates are compared simultaneously.",
+      "scope_and_credit": "Problem 8.2 at h = 3, with the exact upward closure proved by the TrureTuring certificate at commit 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca665a2e4c65ba5c36baf680cb2a224e8a3c213f8e8db523fe9166e7eb8336c3",
+  "repository": "lean4human/L4H-20261208-130031-3492-SchmidtTuraThresholdSignatureMinimaThreeLevels",
+  "reviewer_operation": "site-review-9eB2LxR83KzN8JS1uTIdAWeOEugxRW1ua711w9-NiFM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "For h = 3, equation (1.1) gives exactly the tuples represented by Fin 6 → ℕ with all coordinates positive. The last block yields a universal vertex. The real matrix and strict indexed spectral count implement the paper's distance inertia. The frozen list and the biconditional with Minimal give the requested exact minima. The entrywise upward-closure biconditional ranges over every positive signature, so it completes the classification beyond the bounded search on page 19. The two-level and four-level parts and Problem 8.4 have distinct targets. Original question credit and the later proof attribution agree with the fixed arXiv version and the pinned TrureTuring Git history.",
+  "source_digest": "ddc2f4ec51d2416f3537f469b1d20a39f31b58ec8d2c96cc98bde8c8fc793085",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $x=(t_1,s_1,t_2,s_2,t_3,s_3)\\in\\mathbb{Z}_{>0}^6$.",
+      "id": "six-positive-run-lengths",
+      "lean_fragment": "def schmidtTuraThreeQualifies (x : Fin 6 → ℕ) : Prop :=\n  (∀ i, 0 < x i) ∧ 2 ≤ schmidtTuraThreePositiveCount x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G_x$ be the connected threshold graph with creation sequence $0^{t_1}1^{s_1}0^{t_2}1^{s_2}0^{t_3}1^{s_3}$. A $0$ introduces a vertex with no edges to earlier vertices, and a $1$ introduces a vertex joined to every earlier vertex.",
+      "id": "creation-graph",
+      "lean_fragment": "  Σ i : Fin 6, Fin (x i)\n\n/-- In zero-based indexing a block introduces dominating vertices exactly when its index is odd. -/\ndef schmidtTuraThreeGraph (x : Fin 6 → ℕ) : SimpleGraph (schmidtTuraThreeVertices x) where\n  Adj u v := u ≠ v ∧ (max u.1 v.1).val % 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D(G_x)$ for the real shortest-path distance matrix and $i_+(D(G_x))$ for the number of its strictly positive eigenvalues, counted with multiplicity.",
+      "id": "strict-positive-distance-inertia",
+      "lean_fragment": "noncomputable def schmidtTuraThreeDistance (x : Fin 6 → ℕ) :\n    Matrix (schmidtTuraThreeVertices x) (schmidtTuraThreeVertices x) ℝ :=\n  fun u v => (schmidtTuraThreeGraph x).dist u v\n\ntheorem schmidtTuraThreeDistanceHermitian (x : Fin 6 → ℕ) :\n    (schmidtTuraThreeDistance x).IsHermitian := by\n  ext u v\n  simp only [Matrix.conjTranspose_apply, star_trivial, schmidtTuraThreeDistance]\n  exact congrArg (fun d : ℕ => (d : ℝ)) SimpleGraph.dist_comm\n\n/-- The count uses one index per eigenvalue, including multiplicities. -/\nnoncomputable def schmidtTuraThreePositiveCount (x : Fin 6 → ℕ) : ℕ :=\n  (Finset.univ.filter (fun i => 0 < (schmidtTuraThreeDistanceHermitian x).eigenvalues i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the 47 signatures in $M$ below are exactly the coordinatewise minimal signatures with $i_+(D(G_x))\\ge 2$.",
+      "id": "exact-coordinatewise-minima",
+      "lean_fragment": "  schmidtTuraThreeMinima.length = 47 ∧\n    (∀ x : Fin 6 → ℕ, Minimal schmidtTuraThreeQualifies x ↔ x ∈ schmidtTuraThreeMinima) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$i_+(D(G_x))\\ge 2 \\quad\\Longleftrightarrow\\quad \\exists r\\in M,\\ r\\le x.$$",
+      "id": "all-positive-signatures",
+      "lean_fragment": "    (∀ x : Fin 6 → ℕ, (∀ i, 0 < x i) →\n      (2 ≤ schmidtTuraThreePositiveCount x ↔ ∃ row ∈ schmidtTuraThreeMinima, row ≤ x))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a755ca74e1ce4048306f535a5400a8499d587f48",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the 47 coordinatewise minima and states the corresponding test for every positive three-level signature. The largest coordinate among the minimal rows is 13.",
+      "credit": "Dionatan R. Schmidt and Fernando C. Tura posed the question in arXiv:2612.02794v1 on 1 December 2026. TrureTuring supplies the complete Lean solution, introduced by ElonSG in 5ae59669280c7b12419a8097afd43278d70076a0.",
+      "motivation": "Schmidt and Tura ask for the minimal signatures that yield at least two positive distance eigenvalues. Their three-level computation was inconclusive at coordinate bound 9.",
+      "statement": "Let $x=(t_1,s_1,t_2,s_2,t_3,s_3)\\in\\mathbb{Z}_{>0}^6$. Let $G_x$ be the connected threshold graph with creation sequence $0^{t_1}1^{s_1}0^{t_2}1^{s_2}0^{t_3}1^{s_3}$. A $0$ introduces a vertex with no edges to earlier vertices, and a $1$ introduces a vertex joined to every earlier vertex. Write $D(G_x)$ for the real shortest-path distance matrix and $i_+(D(G_x))$ for the number of its strictly positive eigenvalues, counted with multiplicity. The order $r\\le x$ compares the six coordinates entrywise.\n\nProve that the 47 signatures in $M$ below are exactly the coordinatewise minimal signatures with $i_+(D(G_x))\\ge 2$. Equivalently, for every positive signature $x$, prove that the qualifying locus is the upward closure of $M$.\n\n$$i_+(D(G_x))\\ge 2 \\quad\\Longleftrightarrow\\quad \\exists r\\in M,\\ r\\le x.$$\n\n$$\n\\begin{array}{ll}\n(1,1,1,1,1,4) & (1,1,1,1,2,3) \\\\\n(1,1,1,5,1,3) & (1,1,1,7,1,1) \\\\\n(1,1,2,1,1,3) & (1,1,2,2,1,2) \\\\\n(1,1,2,2,3,1) & (1,1,2,3,1,1) \\\\\n(1,1,3,1,1,2) & (1,1,3,1,13,1) \\\\\n(1,1,3,2,1,1) & (1,1,4,1,4,1) \\\\\n(1,1,5,1,2,1) & (1,1,7,1,1,1) \\\\\n(1,2,1,3,1,3) & (1,2,1,5,1,1) \\\\\n(1,2,2,2,2,1) & (1,2,3,1,9,1) \\\\\n(1,2,4,1,3,1) & (1,3,1,2,1,3) \\\\\n(1,3,1,4,1,2) & (1,3,1,4,2,1) \\\\\n(1,3,2,2,1,1) & (1,3,3,1,7,1) \\\\\n(1,4,1,4,1,1) & (1,5,1,1,1,3) \\\\\n(1,5,1,3,1,2) & (1,5,1,3,9,1) \\\\\n(1,5,3,1,6,1) & (1,6,1,3,5,1) \\\\\n(1,7,1,3,3,1) & (1,9,1,3,2,1) \\\\\n(1,9,3,1,5,1) & (1,13,1,3,1,1) \\\\\n(2,1,1,1,1,3) & (2,1,1,3,1,1) \\\\\n(2,1,2,2,1,1) & (2,1,3,1,5,1) \\\\\n(2,1,4,1,3,1) & (3,1,1,1,1,2) \\\\\n(3,1,1,1,5,1) & (3,1,1,2,1,1) \\\\\n(3,1,2,1,3,1) & (3,1,3,1,2,1) \\\\\n(3,1,5,1,1,1) & (3,2,1,1,1,1) \\\\\n(4,1,1,1,1,1)\n\\end{array}\n$$",
+      "title": "Schmidt–Tura Problem 8.2 on minimal threshold graph signatures at three levels"
+    },
+    "zh": {
+      "contribution": "冻结命题给出 47 个逐坐标极小签名，并要求证明相应的充要条件适用于所有正整数三层签名。极小签名中的最大坐标为 13。",
+      "credit": "Dionatan R. Schmidt 与 Fernando C. Tura 在 2026 年 12 月 1 日发布的 arXiv:2612.02794v1 中提出原题。完整 Lean 解答来自 TrureTuring，由 ElonSG 在提交 5ae59669280c7b12419a8097afd43278d70076a0 引入。",
+      "motivation": "Schmidt 与 Tura 询问哪些逐坐标极小签名的距离矩阵至少有两个严格正特征值。原文对三层情形的计算搜索仅覆盖坐标至 9，结论未定。",
+      "statement": "令 $x=(t_1,s_1,t_2,s_2,t_3,s_3)\\in\\mathbb{Z}_{>0}^6$，并令 $G_x$ 为构造序列为 $0^{t_1}1^{s_1}0^{t_2}1^{s_2}0^{t_3}1^{s_3}$ 的连通阈值图。$0$ 表示添加一个与所有先前顶点均不相邻的顶点，$1$ 表示添加一个与所有先前顶点均相邻的顶点。记 $D(G_x)$ 为实最短路距离矩阵，以 $i_+(D(G_x))$ 表示其严格正特征值的个数，按重数计。$r\\le x$ 表示六个坐标逐项比较。\n\n证明下列集合 $M$ 中的 47 个签名恰好是满足 $i_+(D(G_x))\\ge 2$ 的逐坐标极小签名。等价地，证明满足条件的全部正整数签名恰好构成 $M$ 的向上闭包，即每个正整数签名 $x$ 都满足下式。\n\n$$i_+(D(G_x))\\ge 2 \\quad\\Longleftrightarrow\\quad \\exists r\\in M,\\ r\\le x.$$\n\n$$\n\\begin{array}{ll}\n(1,1,1,1,1,4) & (1,1,1,1,2,3) \\\\\n(1,1,1,5,1,3) & (1,1,1,7,1,1) \\\\\n(1,1,2,1,1,3) & (1,1,2,2,1,2) \\\\\n(1,1,2,2,3,1) & (1,1,2,3,1,1) \\\\\n(1,1,3,1,1,2) & (1,1,3,1,13,1) \\\\\n(1,1,3,2,1,1) & (1,1,4,1,4,1) \\\\\n(1,1,5,1,2,1) & (1,1,7,1,1,1) \\\\\n(1,2,1,3,1,3) & (1,2,1,5,1,1) \\\\\n(1,2,2,2,2,1) & (1,2,3,1,9,1) \\\\\n(1,2,4,1,3,1) & (1,3,1,2,1,3) \\\\\n(1,3,1,4,1,2) & (1,3,1,4,2,1) \\\\\n(1,3,2,2,1,1) & (1,3,3,1,7,1) \\\\\n(1,4,1,4,1,1) & (1,5,1,1,1,3) \\\\\n(1,5,1,3,1,2) & (1,5,1,3,9,1) \\\\\n(1,5,3,1,6,1) & (1,6,1,3,5,1) \\\\\n(1,7,1,3,3,1) & (1,9,1,3,2,1) \\\\\n(1,9,3,1,5,1) & (1,13,1,3,1,1) \\\\\n(2,1,1,1,1,3) & (2,1,1,3,1,1) \\\\\n(2,1,2,2,1,1) & (2,1,3,1,5,1) \\\\\n(2,1,4,1,3,1) & (3,1,1,1,1,2) \\\\\n(3,1,1,1,5,1) & (3,1,1,2,1,1) \\\\\n(3,1,2,1,3,1) & (3,1,3,1,2,1) \\\\\n(3,1,5,1,1,1) & (3,2,1,1,1,1) \\\\\n(4,1,1,1,1,1)\n\\end{array}\n$$",
+      "title": "Schmidt–Tura 问题 8.2 的三层情形：阈值图距离谱的极小签名"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130031-3492-SchmidtTuraThresholdSignatureMinimaThreeLevels",
+  "review_scope": {
+    "boundary_cases": "Unit run lengths and equality with a listed minimum are included. Zero run lengths are excluded. Strict positivity excludes zero eigenvalues. The universal quantifier allows unbounded run lengths.",
+    "correspondence": {
+      "conclusion": "The two biconditionals state exact coordinatewise minimality and characterize the full qualifying locus. The row list has 47 distinct entries.",
+      "correspondence": "The explicit list answers the request to determine the minima. The added upward-closure formulation reproduces the characterization in the paragraph immediately preceding Problem 8.2, using graph-induced inclusion, interlacing and Dickson's lemma.",
+      "definitions": "Equation (1.1) gives six positive run lengths in creation order. Lean implements the creation graph by parity of the later block, uses shortest-path distance over ℝ and counts the positive eigenvalue indices of its Hermitian matrix.",
+      "hypotheses": "Every one of the six coordinates is positive, hence the final dominating block is nonempty and the graph connected. The tuple order is pointwise.",
+      "reviewer": "site-review-9eB2LxR83KzN8JS1uTIdAWeOEugxRW1ua711w9-NiFM",
+      "scope": "Three levels only. Conjecture 8.3 supplies the related two-level list, the four-level subquestion has eight coordinates, and Problem 8.4 asks for a bound in terms of graph order.",
+      "source_statement": "Problem 8.2, section 8, printed and PDF page 19 of arXiv:2612.02794v1, asks to determine the minimal signatures with i₊(D) ≥ 2 at h = 2, 3 and 4. This proposition records h = 3."
+    },
+    "dependencies": "The frozen target imports Mathlib. The solution cites ThresholdDistance.SignatureCertificate.problem82_three_levels at TrureTuring commit 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+    "domains": "Positive six-tuples of natural run lengths, finite simple connected graphs, and real symmetric distance matrices.",
+    "nonvacuity": "The all-ones signature has one positive distance eigenvalue and (1,1,1,1,1,4) has two, as verified by exact rational congruence.",
+    "preparer": "site-publication-a755ca74e1ce4048306f535a5400a8499d587f48",
+    "reviewer": "site-review-9eB2LxR83KzN8JS1uTIdAWeOEugxRW1ua711w9-NiFM",
+    "source_sha256": "ddc2f4ec51d2416f3537f469b1d20a39f31b58ec8d2c96cc98bde8c8fc793085",
+    "target_digest": "cdbd5621df771f3352feae68a47a6fd877c19140a6888bd28eac8ffc796bd2ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dionatan R. Schmidt",
+      "Fernando C. Tura"
+    ],
+    "locator": "§8, p. 19, Problem 8.2, restricted to three levels. The signature is defined in Eq. (1.1), pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Schmidt and Tura posed Problem 8.2 and reported an inconclusive three-level search with coordinates at most 9. The complete three-level Lean classification is TrureTuring's ThresholdDistance.SignatureCertificate.problem82_three_levels at 6a8f937d37846efcc7c664305f7b5038f5239c57, introduced in commit 5ae59669280c7b12419a8097afd43278d70076a0, credited to ElonSG in the Git history.",
+    "revision": "a755ca74e1ce4048306f535a5400a8499d587f48",
+    "sha256": "ddc2f4ec51d2416f3537f469b1d20a39f31b58ec8d2c96cc98bde8c8fc793085"
+  },
+  "source_digest": "ddc2f4ec51d2416f3537f469b1d20a39f31b58ec8d2c96cc98bde8c8fc793085",
+  "sources": {
+    "README.md": {
+      "sha256": "ddc2f4ec51d2416f3537f469b1d20a39f31b58ec8d2c96cc98bde8c8fc793085"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.Data.List.GetD\nimport Mathlib.Order.Minimal\n\n/-- Vertices of the six blocks, in the order t₁, s₁, t₂, s₂, t₃, s₃. -/\nabbrev schmidtTuraThreeVertices (x : Fin 6 → ℕ) :=\n  Σ i : Fin 6, Fin (x i)\n\n/-- In zero-based indexing a block introduces dominating vertices exactly when its index is odd. -/\ndef schmidtTuraThreeGraph (x : Fin 6 → ℕ) : SimpleGraph (schmidtTuraThreeVertices x) where\n  Adj u v := u ≠ v ∧ (max u.1 v.1).val % 2 = 1\n  symm := ⟨fun _ _ h => ⟨h.1.symm, by simpa only [max_comm] using h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- The real matrix of shortest-path distances. -/\nnoncomputable def schmidtTuraThreeDistance (x : Fin 6 → ℕ) :\n    Matrix (schmidtTuraThreeVertices x) (schmidtTuraThreeVertices x) ℝ :=\n  fun u v => (schmidtTuraThreeGraph x).dist u v\n\ntheorem schmidtTuraThreeDistanceHermitian (x : Fin 6 → ℕ) :\n    (schmidtTuraThreeDistance x).IsHermitian := by\n  ext u v\n  simp only [Matrix.conjTranspose_apply, star_trivial, schmidtTuraThreeDistance]\n  exact congrArg (fun d : ℕ => (d : ℝ)) SimpleGraph.dist_comm\n\n/-- The count uses one index per eigenvalue, including multiplicities. -/\nnoncomputable def schmidtTuraThreePositiveCount (x : Fin 6 → ℕ) : ℕ :=\n  (Finset.univ.filter (fun i => 0 < (schmidtTuraThreeDistanceHermitian x).eigenvalues i)).card\n\ndef schmidtTuraThreeQualifies (x : Fin 6 → ℕ) : Prop :=\n  (∀ i, 0 < x i) ∧ 2 ≤ schmidtTuraThreePositiveCount x\n\n/-- The proposed minimal signatures, in lexicographic order. -/\ndef schmidtTuraThreeMinimalRows : List (List ℕ) := [\n  [1, 1, 1, 1, 1, 4], [1, 1, 1, 1, 2, 3], [1, 1, 1, 5, 1, 3],\n  [1, 1, 1, 7, 1, 1], [1, 1, 2, 1, 1, 3], [1, 1, 2, 2, 1, 2],\n  [1, 1, 2, 2, 3, 1], [1, 1, 2, 3, 1, 1], [1, 1, 3, 1, 1, 2],\n  [1, 1, 3, 1, 13, 1], [1, 1, 3, 2, 1, 1], [1, 1, 4, 1, 4, 1],\n  [1, 1, 5, 1, 2, 1], [1, 1, 7, 1, 1, 1], [1, 2, 1, 3, 1, 3],\n  [1, 2, 1, 5, 1, 1], [1, 2, 2, 2, 2, 1], [1, 2, 3, 1, 9, 1],\n  [1, 2, 4, 1, 3, 1], [1, 3, 1, 2, 1, 3], [1, 3, 1, 4, 1, 2],\n  [1, 3, 1, 4, 2, 1], [1, 3, 2, 2, 1, 1], [1, 3, 3, 1, 7, 1],\n  [1, 4, 1, 4, 1, 1], [1, 5, 1, 1, 1, 3], [1, 5, 1, 3, 1, 2],\n  [1, 5, 1, 3, 9, 1], [1, 5, 3, 1, 6, 1], [1, 6, 1, 3, 5, 1],\n  [1, 7, 1, 3, 3, 1], [1, 9, 1, 3, 2, 1], [1, 9, 3, 1, 5, 1],\n  [1, 13, 1, 3, 1, 1], [2, 1, 1, 1, 1, 3], [2, 1, 1, 3, 1, 1],\n  [2, 1, 2, 2, 1, 1], [2, 1, 3, 1, 5, 1], [2, 1, 4, 1, 3, 1],\n  [3, 1, 1, 1, 1, 2], [3, 1, 1, 1, 5, 1], [3, 1, 1, 2, 1, 1],\n  [3, 1, 2, 1, 3, 1], [3, 1, 3, 1, 2, 1], [3, 1, 5, 1, 1, 1],\n  [3, 2, 1, 1, 1, 1], [4, 1, 1, 1, 1, 1]\n]\n\ndef schmidtTuraThreeMinima : List (Fin 6 → ℕ) :=\n  schmidtTuraThreeMinimalRows.map (fun row i => row[i.val]?.getD 0)\n\n/-- Problem 8.2 for three levels, with the exact minima and the upward-closed locus. -/\ndef wishpool_target_prop : Prop :=\n  schmidtTuraThreeMinima.length = 47 ∧\n    (∀ x : Fin 6 → ℕ, Minimal schmidtTuraThreeQualifies x ↔ x ∈ schmidtTuraThreeMinima) ∧\n    (∀ x : Fin 6 → ℕ, (∀ i, 0 < x i) →\n      (2 ≤ schmidtTuraThreePositiveCount x ↔ ∃ row ∈ schmidtTuraThreeMinima, row ≤ x))\n",
+    "state": "preparing",
+    "target_digest": "cdbd5621df771f3352feae68a47a6fd877c19140a6888bd28eac8ffc796bd2ea"
+  },
+  "target_id": "proposition"
+}
