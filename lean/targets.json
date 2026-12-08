@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-130031-3492-SchmidtTuraThresholdSignatureMinimaThreeLevels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $x=(t_1,s_1,t_2,s_2,t_3,s_3)\\in\\mathbb{Z}_{>0}^6$. Let $G_x$ be the connected threshold graph with creation sequence $0^{t_1}1^{s_1}0^{t_2}1^{s_2}0^{t_3}1^{s_3}$. A $0$ introduces a vertex with no edges to earlier vertices, and a $1$ introduces a vertex joined to every earlier vertex. Write $D(G_x)$ for the real shortest-path distance matrix and $i_+(D(G_x))$ for the number of its strictly positive eigenvalues, counted with multiplicity. The order $r\\le x$ compares the six coordinates entrywise.\n\nProve that the 47 signatures in $M$ below are exactly the coordinatewise minimal signatures with $i_+(D(G_x))\\ge 2$. Equivalently, for every positive signature $x$, prove that the qualifying locus is the upward closure of $M$.\n\n$$i_+(D(G_x))\\ge 2 \\quad\\Longleftrightarrow\\quad \\exists r\\in M,\\ r\\le x.$$\n\n$$\n\\begin{array}{ll}\n(1,1,1,1,1,4) & (1,1,1,1,2,3) \\\\\n(1,1,1,5,1,3) & (1,1,1,7,1,1) \\\\\n(1,1,2,1,1,3) & (1,1,2,2,1,2) \\\\\n(1,1,2,2,3,1) & (1,1,2,3,1,1) \\\\\n(1,1,3,1,1,2) & (1,1,3,1,13,1) \\\\\n(1,1,3,2,1,1) & (1,1,4,1,4,1) \\\\\n(1,1,5,1,2,1) & (1,1,7,1,1,1) \\\\\n(1,2,1,3,1,3) & (1,2,1,5,1,1) \\\\\n(1,2,2,2,2,1) & (1,2,3,1,9,1) \\\\\n(1,2,4,1,3,1) & (1,3,1,2,1,3) \\\\\n(1,3,1,4,1,2) & (1,3,1,4,2,1) \\\\\n(1,3,2,2,1,1) & (1,3,3,1,7,1) \\\\\n(1,4,1,4,1,1) & (1,5,1,1,1,3) \\\\\n(1,5,1,3,1,2) & (1,5,1,3,9,1) \\\\\n(1,5,3,1,6,1) & (1,6,1,3,5,1) \\\\\n(1,7,1,3,3,1) & (1,9,1,3,2,1) \\\\\n(1,9,3,1,5,1) & (1,13,1,3,1,1) \\\\\n(2,1,1,1,1,3) & (2,1,1,3,1,1) \\\\\n(2,1,2,2,1,1) & (2,1,3,1,5,1) \\\\\n(2,1,4,1,3,1) & (3,1,1,1,1,2) \\\\\n(3,1,1,1,5,1) & (3,1,1,2,1,1) \\\\\n(3,1,2,1,3,1) & (3,1,3,1,2,1) \\\\\n(3,1,5,1,1,1) & (3,2,1,1,1,1) \\\\\n(4,1,1,1,1,1)\n\\end{array}\n$$",
+          "title": "Schmidt–Tura Problem 8.2 on minimal threshold graph signatures at three levels",
+          "value": "The 47 minimal signatures give an entrywise test valid for arbitrarily large three-level signatures. They identify exactly when a second positive distance eigenvalue occurs."
+        },
+        "zh": {
+          "statement": "令 $x=(t_1,s_1,t_2,s_2,t_3,s_3)\\in\\mathbb{Z}_{>0}^6$，并令 $G_x$ 为构造序列为 $0^{t_1}1^{s_1}0^{t_2}1^{s_2}0^{t_3}1^{s_3}$ 的连通阈值图。$0$ 表示添加一个与所有先前顶点均不相邻的顶点，$1$ 表示添加一个与所有先前顶点均相邻的顶点。记 $D(G_x)$ 为实最短路距离矩阵，以 $i_+(D(G_x))$ 表示其严格正特征值的个数，按重数计。$r\\le x$ 表示六个坐标逐项比较。\n\n证明下列集合 $M$ 中的 47 个签名恰好是满足 $i_+(D(G_x))\\ge 2$ 的逐坐标极小签名。等价地，证明满足条件的全部正整数签名恰好构成 $M$ 的向上闭包，即每个正整数签名 $x$ 都满足下式。\n\n$$i_+(D(G_x))\\ge 2 \\quad\\Longleftrightarrow\\quad \\exists r\\in M,\\ r\\le x.$$\n\n$$\n\\begin{array}{ll}\n(1,1,1,1,1,4) & (1,1,1,1,2,3) \\\\\n(1,1,1,5,1,3) & (1,1,1,7,1,1) \\\\\n(1,1,2,1,1,3) & (1,1,2,2,1,2) \\\\\n(1,1,2,2,3,1) & (1,1,2,3,1,1) \\\\\n(1,1,3,1,1,2) & (1,1,3,1,13,1) \\\\\n(1,1,3,2,1,1) & (1,1,4,1,4,1) \\\\\n(1,1,5,1,2,1) & (1,1,7,1,1,1) \\\\\n(1,2,1,3,1,3) & (1,2,1,5,1,1) \\\\\n(1,2,2,2,2,1) & (1,2,3,1,9,1) \\\\\n(1,2,4,1,3,1) & (1,3,1,2,1,3) \\\\\n(1,3,1,4,1,2) & (1,3,1,4,2,1) \\\\\n(1,3,2,2,1,1) & (1,3,3,1,7,1) \\\\\n(1,4,1,4,1,1) & (1,5,1,1,1,3) \\\\\n(1,5,1,3,1,2) & (1,5,1,3,9,1) \\\\\n(1,5,3,1,6,1) & (1,6,1,3,5,1) \\\\\n(1,7,1,3,3,1) & (1,9,1,3,2,1) \\\\\n(1,9,3,1,5,1) & (1,13,1,3,1,1) \\\\\n(2,1,1,1,1,3) & (2,1,1,3,1,1) \\\\\n(2,1,2,2,1,1) & (2,1,3,1,5,1) \\\\\n(2,1,4,1,3,1) & (3,1,1,1,1,2) \\\\\n(3,1,1,1,5,1) & (3,1,1,2,1,1) \\\\\n(3,1,2,1,3,1) & (3,1,3,1,2,1) \\\\\n(3,1,5,1,1,1) & (3,2,1,1,1,1) \\\\\n(4,1,1,1,1,1)\n\\end{array}\n$$",
+          "title": "Schmidt–Tura 问题 8.2 的三层情形：阈值图距离谱的极小签名",
+          "value": "这 47 个极小签名给出适用于任意坐标大小的逐项判据，精确刻画三层阈值图何时有第二个正距离特征值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dionatan R. Schmidt",
+          "Fernando C. Tura"
+        ],
+        "locator": "§8, p. 19, Problem 8.2, restricted to three levels. The signature is defined in Eq. (1.1), pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Schmidt and Tura posed Problem 8.2 and reported an inconclusive three-level search with coordinates at most 9. The complete three-level Lean classification is TrureTuring's ThresholdDistance.SignatureCertificate.problem82_three_levels at 6a8f937d37846efcc7c664305f7b5038f5239c57, introduced in commit 5ae59669280c7b12419a8097afd43278d70076a0, credited to ElonSG in the Git history.",
+        "revision": "a755ca74e1ce4048306f535a5400a8499d587f48",
+        "sha256": "ddc2f4ec51d2416f3537f469b1d20a39f31b58ec8d2c96cc98bde8c8fc793085"
+      },
+      "state": "preparing",
+      "target_digest": "cdbd5621df771f3352feae68a47a6fd877c19140a6888bd28eac8ffc796bd2ea"
+    }
+  }
 }
